@@ -16,6 +16,22 @@ export const customers = read<(CustomerInput & { customer_id: string })[]>('cust
 export const orders = read<(OrderInput & { order_id: string; customer_id: string })[]>('orders.json');
 export const tickets = read<RawTicket[]>('tickets.json');
 
+export function orderOf(ticketId: string) {
+  const t = tickets.find((x) => x.ticket_id === ticketId)!;
+  return orders.find((o) => o.order_id === t.order_id) ?? null;
+}
+
+interface RawTool {
+  tool_name: string;
+  description: string;
+  risk_level: string;
+  requires_human_approval: boolean;
+  allowed_categories: string[];
+  required_fields: string[];
+  max_amount_inr?: number;
+}
+export const catalog = new Map(read<RawTool[]>('tool_actions.json').map((t) => [t.tool_name, t]));
+
 export function factsFor(ticketId: string, override?: Partial<TicketInput>) {
   const t = tickets.find((x) => x.ticket_id === ticketId)!;
   const ticket = { ...t, ...override };

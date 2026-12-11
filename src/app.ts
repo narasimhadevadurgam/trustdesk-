@@ -12,10 +12,13 @@ import { documentRoutes } from './http/routes/documents';
 import { healthRoutes } from './http/routes/health';
 import { ticketRoutes } from './http/routes/tickets';
 import { toolActionRoutes, toolRoutes } from './http/routes/toolActions';
+import { evalRunRoutes } from './http/routes/evalRuns';
+import type { JobRunner } from './eval/jobs';
 import type { Executor } from './services/actionService';
 
 export interface AppDeps {
   ai: AiDeps;
+  jobs: JobRunner;
   tokens: { agent: string; manager: string };
   /** Replaces the replacement-order executor; tests use it to simulate a failing side effect. */
   executor?: Executor;
@@ -49,6 +52,7 @@ export function buildApp(deps: AppDeps): Express {
   api.use('/tools', toolRoutes(ai.pool));
   api.use('/tool-actions', toolActionRoutes(ai.pool, deps.executor));
   api.use('/agent-runs', agentRunRoutes(ai.pool));
+  api.use('/eval-runs', evalRunRoutes(ai.pool, deps.jobs));
   app.use('/api', api);
 
   app.use(notFoundHandler);

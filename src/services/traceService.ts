@@ -58,6 +58,7 @@ export async function recordFailedRun(
   ticketId: string,
   runType: RunType,
   err: AiProviderError,
+  link: { evalRunId?: string; caseId?: string } = {},
 ): Promise<string> {
   logger.warn('ai run failed', { ticket_id: ticketId, run_type: runType, kind: err.kind });
   return insertRun(pool, {
@@ -75,5 +76,7 @@ export async function recordFailedRun(
     guardrail_results: {},
     output: null,
     error: { kind: err.kind, message: err.message },
+    eval_run_id: link.evalRunId ?? null,
+    case_id: link.caseId ?? null,
   });
 }

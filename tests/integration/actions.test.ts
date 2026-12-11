@@ -13,7 +13,7 @@ const payload = (over: Record<string, unknown> = {}) => ({
   idempotency_key: 'tkt_9001-replacement-1',
   ...over,
 });
-const body = (p = payload(), ticket = 'tkt_9001', tool = 'create_replacement_order') => ({ ticket_id: ticket, tool_name: tool, payload: p });
+const body = (p: Record<string, unknown> = payload(), ticket = 'tkt_9001', tool = 'create_replacement_order') => ({ ticket_id: ticket, tool_name: tool, payload: p });
 
 describe('create_replacement_order approval flow', () => {
   let pool: Pool;

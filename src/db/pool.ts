@@ -1,5 +1,9 @@
-import { Pool, type PoolClient } from 'pg';
+import { Pool, types, type PoolClient } from 'pg';
 import { logger } from '../logger';
+
+// Keep DATE columns as 'YYYY-MM-DD' strings. The default JS Date parse would shift
+// calendar days by the server's time zone and break window arithmetic.
+types.setTypeParser(1082, (v: string) => v);
 
 export function createPool(connectionString: string): Pool {
   return new Pool({ connectionString, max: 10 });

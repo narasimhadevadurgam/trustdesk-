@@ -59,11 +59,12 @@ export async function getRun(db: Db, runId: string) {
   return rows[0] ?? null;
 }
 
-export async function listRuns(db: Db, ticketId?: string, limit = 50) {
+export async function listRuns(db: Db, ticketId?: string, limit = 50, runType?: RunType) {
   const { rows } = await db.query(
     `SELECT run_id, ticket_id, run_type, status, model_provider, model_name, llm_calls, retrieved_doc_ids, created_at
-       FROM agent_runs WHERE ($1::text IS NULL OR ticket_id = $1) ORDER BY created_at DESC, run_id LIMIT $2`,
-    [ticketId ?? null, limit],
+       FROM agent_runs WHERE ($1::text IS NULL OR ticket_id = $1) AND ($3::text IS NULL OR run_type = $3)
+      ORDER BY created_at DESC, run_id LIMIT $2`,
+    [ticketId ?? null, limit, runType ?? null],
   );
   return rows;
 }

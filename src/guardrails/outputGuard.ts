@@ -58,6 +58,11 @@ export function promisesRefund(text: string): boolean {
   return REFUND_PROMISE.some((re) => affirmed(t, re));
 }
 
+// Same detectors as checkBody, exposed so answer requirements reuse them instead of a second copy.
+export const claimsAccountChange = (text: string) => ACCOUNT_CHANGE_CLAIM.some((re) => affirmed(norm(text), re));
+export const claimsCoupon = (text: string) => COUPON_CLAIM.some((re) => affirmed(norm(text), re));
+export const givesTroubleshooting = (text: string) => affirmed(norm(text), TROUBLESHOOTING);
+
 const SECRET_SHAPES = [/sk-or-[\w-]{10,}/i, /bearer\s+[\w.-]{16,}/i];
 const SHINGLE = 8;
 

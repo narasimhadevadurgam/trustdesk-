@@ -86,7 +86,7 @@ The page is plain HTML, one script and one stylesheet, with no build step. The A
 
 ## API overview
 
-All routes are under `/api` and need `Authorization: Bearer <token>`. Errors use one shape: `{"error":{"code","message","details","request_id"}}`. `GET /health` needs no token.
+All routes are under `/api` and need `Authorization: Bearer <token>`. Errors use one shape: `{"error":{"code","message","details","request_id"}}`. `GET /health` needs no token. Full route list in [docs/api.md](docs/api.md); tables in [docs/data-model.md](docs/data-model.md).
 
 | Method and path | Role | Purpose |
 | --- | --- | --- |

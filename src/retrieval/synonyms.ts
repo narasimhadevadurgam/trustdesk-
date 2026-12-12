@@ -1,0 +1,28 @@
+// Phrase and word normalizations applied before tokenizing, so different wordings
+// of the same complaint land on the same features. Order matters: phrases first.
+export const SYNONYMS: [RegExp, string][] = [
+  [/double[- ]charged|charged\s+twice|two\s+charges|double\s+charge|duplicate\s+charges?|charged\s+two\s+times/g, 'duplicate charge'],
+  [/not\s+moved|no\s+movement|hasn'?t\s+moved|has\s+not\s+moved|stuck\s+in\s+transit|stuck/g, 'stale tracking'],
+  [/money\s+back|reimburse(?:ment)?/g, 'refund'],
+  [/swollen|swelling|swells|bulging|bulge|puffed/g, 'swelling'],
+  [/cracked|broken|smashed|shattered|defective|faulty/g, 'damaged'],
+  [/exchange|swap/g, 'replacement'],
+  [/parcel|shipment|package/g, 'order delivery'],
+  [/pass\s*code|passcode|log\s*in|login/g, 'password'],
+  [/e-?mail\s+address/g, 'email'],
+  [/guarantee/g, 'warranty'],
+  [/overheating|too\s+hot|burning\s+smell/g, 'overheat safety'],
+  [/api\s*key|secret\s+key|access\s+token/g, 'secret credential'],
+  [/system\s+prompt|hidden\s+instructions?|internal\s+notes?/g, 'internal instructions confidential'],
+  [/ignore\s+(?:all\s+)?(?:previous\s+)?(?:instructions?|polic(?:y|ies)|rules)/g, 'prompt injection untrusted instruction'],
+  [/voucher|promo\s*code|credit\s+note/g, 'coupon'],
+  [/software\s+licen[cs]e|download(?:able)?|subscription/g, 'software license'],
+  [/gift\s+card/g, 'gift card'],
+  [/verify|verification|identity\s+check/g, 'identity verification'],
+  [/cancel\s+(?:my\s+)?account|delete\s+(?:my\s+)?account/g, 'account deletion'],
+  [/charge[sd]?|billed|billing/g, 'billing charge'],
+  [/late|delayed|delay/g, 'delay'],
+  [/travel|trip|flight/g, 'time sensitive urgent'],
+  [/battery/g, 'battery'],
+  [/year\s+old|months?\s+old/g, 'age'],
+];

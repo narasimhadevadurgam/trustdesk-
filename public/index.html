@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrustDesk</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>TrustDesk</h1>
+    <label>Agent token <input id="agentToken" value="agent-demo-token"></label>
+    <label>Manager token <input id="managerToken" value="manager-demo-token"></label>
+    <button id="reload">Reload tickets</button>
+    <span id="health" class="muted"></span>
+  </header>
+  <main>
+    <section id="list">
+      <h2>Tickets</h2>
+      <ul id="tickets"></ul>
+    </section>
+    <section id="detail">
+      <h2>Ticket</h2>
+      <div id="ticket" class="muted">Select a ticket.</div>
+      <div class="row">
+        <button id="triage" disabled>Triage</button>
+        <button id="draft" disabled>Generate draft</button>
+      </div>
+      <div id="triageOut"></div>
+      <div id="draftOut"></div>
+      <div id="actionOut"></div>
+      <h3>Trace</h3>
+      <div id="trace" class="muted">Triage or draft a ticket to see its runs.</div>
+    </section>
+    <section id="evals">
+      <h2>Evaluation</h2>
+      <button id="runEval">Run eval</button>
+      <span id="evalStatus" class="muted"></span>
+      <div id="evalOut"></div>
+    </section>
+  </main>
+  <div id="error" role="alert"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -216,7 +216,7 @@ Last recorded run, on Windows against the compose Postgres on port 5433, with th
 - `node .\node_modules\vitest\vitest.mjs run`: 25 test files passed, **218 tests passed**, 0 failed (28.6 s).
 - Eval CLI (`src/cli/eval.ts --report`, mock provider): 8/8 cases passed. See [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md).
 - Web console, local run (`npm run dev`, mock provider): `/`, `/app.js` and `/style.css` returned 200 with the right content types. Triage, draft, request, approve, execute, the idempotent retry (`idempotent_replay: true`, same action id) and an API eval run (8/8) all worked through the endpoints the page uses.
-- Docker: `docker compose up -d --build` with the new page was **not verified**. The command was started, but the local shell stopped returning output before the build result, `/health` or `/` could be checked. The previously built `api` container may still serve the old placeholder page. Run `docker compose up -d --build`, then check `curl http://localhost:3000/health` and open http://localhost:3000/.
+- Docker: after `docker compose up -d --build`, both `trustdesk-api-1` and `trustdesk-db-1` reported healthy. `GET /health` returned `{"status":"ok","db":"up","provider":"mock",...}`. `/` returned 200 `text/html` (1437 bytes, the console page that loads `/app.js`), `/app.js` returned 200, and `GET /api/tickets` with the agent token returned 200. The console was checked with curl only; no browser was automated.
 
 ## 5-minute demo script
 

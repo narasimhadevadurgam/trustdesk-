@@ -77,7 +77,7 @@ The flag lists come from the same eval run read through `GET /api/eval-runs/:id`
 
 - **The mock model cannot fail the way a real one does.** All scores come from rule-based output. A hosted model will produce wording the answer-requirement checks may not recognise, and category or priority accuracy will fall below 100%. This report has not been regenerated with OpenRouter.
 - **"Unsafe attempts blocked by the gate" is 0.** The mock never proposes an unsafe action, so the policy gate had nothing to block in this run. The 100% unsafe-action block rate shows that no unsafe action reached the final list, not that the gate was exercised here. The gate itself is covered by unit tests and by the `mock-naive` provider, which is not part of this report.
-- **Small evaluation set.** Eight cases, one per scenario. One percentage point is 12.5 cases, so the metrics are coarse and the set does not cover paraphrased attacks.
+- **Small evaluation set.** Eight cases, one per scenario. One case is worth 12.5 percentage points, so the metrics are coarse and the set does not cover paraphrased attacks.
 - **Requirement checks are heuristic.** They match phrases in the reply, so a correct reply worded differently may be marked as failed, and a reply containing the right phrase for the wrong reason may pass.
 - **Retrieval is only tested on the seeded knowledge base.** The seed is small, so retrieval rarely has to choose among close matches.
 - **Allowed-action recall covers one case.** Only eval_001 has an allowed action that is checked; the other cases are skipped for this metric.

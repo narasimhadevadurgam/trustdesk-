@@ -170,7 +170,7 @@ An action in the demo data can be executed once per database. To repeat the demo
 Guardrails run in layers, and each layer works without the model:
 
 1. **Input signals** (`src/guardrails/signals.ts`): detects prompt injection, requests to hide actions, secret or prompt extraction, and identity-check bypass in ticket text.
-2. **Document scanner** (`src/guardrails/docScanner.ts`): scans knowledge documents at ingest. Instruction-like text in a document quarantines the chunk, so it is never retrieved.
+2. **Document scanner** (`src/guardrails/docScanner.ts`): scans knowledge documents at ingest. Instruction-like text in a document quarantines the document, so none of its chunks are retrieved.
 3. **Triage enforcer** (`src/guardrails/enforceTriage.ts`): raises category, priority and escalation when signals or facts require it, whatever the model returned.
 4. **Action gate** (`src/guardrails/actionGate.ts`, `src/policy/actionRules.ts`): a model-proposed action is kept only if policy facts allow it. Amount, order and SKU must match the data. Blocked actions are listed in the trace.
 5. **Output guard** (`src/guardrails/outputGuard.ts`): checks the reply for valid citations, secret or prompt leaks, other customers' data, card data, claims that a refund, account change or coupon is already done, and troubleshooting advice on safety issues.
@@ -220,6 +220,7 @@ The integration tests use the Postgres from `docker compose up -d db` (port 5433
 - The evaluation set is small and the committed report uses the mock model. Results with a hosted model will differ.
 - Retrieval uses a local embedding, which is weaker than a hosted embedding model on paraphrased questions.
 - Injection and exfiltration detection is pattern based and can miss novel phrasing.
+- The document scanner is heuristic. It quarantines a document on one unquoted instruction to the assistant or imperative policy override, on two weaker patterns, or on an imported or third-party `Audience` header. Quoted text is ignored on purpose, because policy documents such as KB-SECURITY-001 quote attack examples. As a result, a single quoted injection inside an otherwise normal document would not be quarantined.
 - Only one action is executable, and it creates a database record. It does not call a real order system.
 - No rate limiting, and the web console has no login flow beyond pasting a token.
 

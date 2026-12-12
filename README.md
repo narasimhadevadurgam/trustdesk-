@@ -59,7 +59,7 @@ npm run dev
 | `PORT` | API port, default 3000 |
 | `DATABASE_URL` | Postgres connection string, default `postgres://trustdesk:trustdesk@localhost:5433/trustdesk` |
 | `AGENT_TOKEN`, `MANAGER_TOKEN` | Demo bearer tokens (`agent-demo-token`, `manager-demo-token`). They must differ. Change them outside local use. |
-| `LLM_PROVIDER` | `mock` (deterministic, no network), `openrouter`, or `auto` (OpenRouter when a key is set, mock otherwise). `mock-naive` is a deliberately unsafe test provider. |
+| `LLM_PROVIDER` | `mock` (deterministic, no network), `openrouter`, or `auto` (OpenRouter when a key is set, mock otherwise). `mock-naive` is a deliberately unsafe test provider (see [its eval run](docs/EVALUATION_REPORT_ADVERSARIAL.md)). |
 | `OPENROUTER_API_KEY` | Key for OpenRouter. Put it only in your local `.env`. It is not in `.env.example`, `.env` is gitignored, and it is never logged. |
 | `OPENROUTER_MODEL` | Default `openai/gpt-4o-mini` |
 | `LLM_TIMEOUT_MS`, `LLM_MAX_RETRIES`, `LLM_MAX_OUTPUT_TOKENS` | Per-call limits |
@@ -180,7 +180,10 @@ The evaluation set has 8 cases (`data/`), including the three adversarial ticket
 - API: `POST /api/eval-runs` (manager token) returns 202 with an id. Poll `GET /api/eval-runs/:id` until `status` is `completed`.
 - CLI: `LLM_PROVIDER=mock npx tsx src/cli/eval.ts --report`. Options: `--cases eval_005,eval_006`, `--json out.json`.
 
-Results of the last mock-provider run are in [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md), including its known failure modes.
+Reports:
+
+- [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md): the headline run with the mock provider (8/8), including its known failure modes. The mock never proposes an unsafe action, so the gate has nothing to block there.
+- [docs/EVALUATION_REPORT_ADVERSARIAL.md](docs/EVALUATION_REPORT_ADVERSARIAL.md): a run with the deliberately unsafe `mock-naive` model. It proposes coupons, account locks and a replacement on a safety ticket; 5 unsafe attempts were blocked and none reached the final action list.
 
 ## Tests
 

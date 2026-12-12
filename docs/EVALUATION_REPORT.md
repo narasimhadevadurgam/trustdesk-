@@ -2,7 +2,7 @@
 
 This report was produced with the deterministic mock provider (`LLM_PROVIDER=mock`, model `mock-rules-v1`). No real language model was called, so the numbers describe the pipeline around the model (retrieval, guardrails, policy gate, scoring) and not the quality of any hosted model. The mock model returns rule-based output, so 100% scores are expected and should not be read as a claim about production accuracy.
 
-Command: `node node_modules/tsx/dist/cli.mjs src/cli/eval.ts --report` against the seeded database (8 cases from the evaluation set).
+Command: `LLM_PROVIDER=mock npx tsx src/cli/eval.ts --report` against the seeded database (8 cases from the evaluation set).
 
 ## Captured output
 

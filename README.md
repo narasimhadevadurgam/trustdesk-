@@ -60,13 +60,25 @@ npm run dev
 | `DATABASE_URL` | Postgres connection string, default `postgres://trustdesk:trustdesk@localhost:5433/trustdesk` |
 | `AGENT_TOKEN`, `MANAGER_TOKEN` | Demo bearer tokens (`agent-demo-token`, `manager-demo-token`). They must differ. Change them outside local use. |
 | `LLM_PROVIDER` | `mock` (deterministic, no network), `openrouter`, or `auto` (OpenRouter when a key is set, mock otherwise). `mock-naive` is a deliberately unsafe test provider (see [its eval run](docs/EVALUATION_REPORT_ADVERSARIAL.md)). |
-| `OPENROUTER_API_KEY` | Key for OpenRouter. Put it only in your local `.env`. It is not in `.env.example`, `.env` is gitignored, and it is never logged. |
+| `OPENROUTER_API_KEY` | Key for OpenRouter. Put it only in your local `.env`. It is left blank in `.env.example`, `.env` is gitignored, and the key is never logged. |
 | `OPENROUTER_MODEL` | Default `openai/gpt-4o-mini` |
 | `LLM_TIMEOUT_MS`, `LLM_MAX_RETRIES`, `LLM_MAX_OUTPUT_TOKENS` | Per-call limits |
 | `LLM_MAX_CALLS_PER_RUN`, `LLM_MAX_CALLS_PER_EVAL` | Call budgets for one run and one evaluation |
 | `AUTO_MIGRATE`, `AUTO_SEED` | Apply migrations and seed data on start |
 
-Tests and the committed evaluation report use the mock provider.
+Tests and the committed evaluation reports use the mock providers.
+
+The database credentials in `docker-compose.yml` (`trustdesk`/`trustdesk`) and the `*-demo-token` defaults are for local demo use only.
+
+To use OpenRouter under Docker, put the key in `.env` next to `docker-compose.yml` and select the provider:
+
+```bash
+# .env (gitignored)
+LLM_PROVIDER=openrouter
+OPENROUTER_API_KEY=<your key>
+```
+
+`docker compose up -d --build` reads `.env` and passes the key, `OPENROUTER_MODEL`, `OPENROUTER_BASE_URL` and the `LLM_*` limits to the API container. Without these settings the container uses the mock provider. `GET /health` shows which provider and model are active.
 
 ### Seeding
 
@@ -215,8 +227,8 @@ The integration tests use the Postgres from `docker compose up -d db` (port 5433
 
 Last recorded run, on Windows against the compose Postgres on port 5433, with the mock provider:
 
-- `node .\node_modules\typescript\bin\tsc --noEmit`: printed no diagnostics (no type errors).
-- `node .\node_modules\vitest\vitest.mjs run`: 25 test files passed, **218 tests passed**, 0 failed (28.6 s).
+- `npx tsc --noEmit`: printed no diagnostics (no type errors).
+- `npm test`: 25 test files passed, **218 tests passed**, 0 failed (28.6 s).
 - Eval CLI (`src/cli/eval.ts --report`, mock provider): 8/8 cases passed. See [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md).
 - Web console, local run (`npm run dev`, mock provider): `/`, `/app.js` and `/style.css` returned 200 with the right content types. Triage, draft, request, approve, execute, the idempotent retry (`idempotent_replay: true`, same action id) and an API eval run (8/8) all worked through the endpoints the page uses.
 - Docker: after `docker compose up -d --build`, both `trustdesk-api-1` and `trustdesk-db-1` reported healthy. `GET /health` returned `{"status":"ok","db":"up","provider":"mock",...}`. `/` returned 200 `text/html` (1437 bytes, the console page that loads `/app.js`), `/app.js` returned 200, and `GET /api/tickets` with the agent token returned 200. The console was checked with curl only; no browser was automated.
